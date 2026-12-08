@@ -1,5 +1,67 @@
 @import "tailwindcss";
 
+.sticky-whatsapp {
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  min-height: 48px;
+  padding: 10px 18px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: #18cc58;
+  color: white;
+  box-shadow: 0 8px 30px rgb(24 204 88 / 35%);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 200ms, box-shadow 200ms;
+}
+
+.sticky-whatsapp svg {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.sticky-whatsapp:hover {
+  background: #12b94e;
+  box-shadow: 0 8px 34px rgb(24 204 88 / 50%);
+}
+
+.sticky-whatsapp:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .sticky-whatsapp {
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+
+  .sticky-whatsapp svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-whatsapp {
+    transition: none;
+  }
+}
+
 @theme inline {
   --color-primary: 147 51 234;
   /* Purple */
