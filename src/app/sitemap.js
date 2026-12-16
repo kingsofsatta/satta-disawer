@@ -29,13 +29,7 @@ export default async function sitemap() {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/payment-proofs`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.7,
-    },
+    }
   ];
 
   // Dynamic game pages for current and previous years
@@ -44,7 +38,7 @@ export default async function sitemap() {
 
   const dynamicGamePages = GAMES.flatMap((game) =>
     years.map((year) => ({
-      url: `${baseUrl}/${game.key}-${year}`,
+      url: `${baseUrl}/${game.key.replace("_", "-")}-yearly-chart-${year}`,
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
