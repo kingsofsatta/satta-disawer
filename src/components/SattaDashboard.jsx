@@ -27,6 +27,7 @@ const SattaDashboard = ({
   const [liveYesterdayResults, setLiveYesterdayResults] =
     useState(yesterdayResults);
   const [liveDisawarData, setLiveDisawarData] = useState(disawarData);
+  const [introExpanded, setIntroExpanded] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -124,7 +125,8 @@ const SattaDashboard = ({
             </h1>
           </div>
 
-          <div className="mx-auto max-w-7xl px-4 py-5 text-sm leading-relaxed text-slate-300 sm:px-6 md:text-base">
+          <div className="mx-auto max-w-7xl px-4 py-3 text-sm leading-relaxed text-slate-300 sm:px-6 md:py-5 md:text-base">
+            <div id="homepage-intro" className={introExpanded ? "" : "line-clamp-2 md:line-clamp-none"}>
             <p>
               Welcome to <strong>sattakingresult1.com</strong>, your fast,
               reliable source for <strong>Satta King Result Today</strong>, daily
@@ -142,24 +144,17 @@ const SattaDashboard = ({
               <strong>{monthName} {currentYear} Record Chart</strong> and past
               yearly logs.
             </p>
+            </div>
+            <button
+              type="button"
+              aria-expanded={introExpanded}
+              aria-controls="homepage-intro"
+              onClick={() => setIntroExpanded((expanded) => !expanded)}
+              className="mt-1 inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 font-semibold text-amber-400 underline decoration-amber-400/40 underline-offset-4 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 md:hidden"
+            >
+              {introExpanded ? "See less" : "See more"}
+            </button>
           </div>
-
-          {/* Disclaimer */}
-          <div className="bg-red-900/30 border-2 border-red-500/50 py-3 px-4 my-3 rounded-lg mx-2">
-            <p className="text-sm md:text-base text-center text-red-200 leading-relaxed">
-              <strong>Disclaimer:</strong> This website is strictly for news and
-              informational purposes. We have no link to any company or market
-              mentioned and do not offer any paid services. Users must follow
-              their local laws.{" "}
-              <Link
-                href="/terms"
-                className="text-amber-400 hover:text-amber-300 underline font-semibold transition-colors"
-              >
-                Read more
-              </Link>
-            </p>
-          </div>
-
           {/* Live Results Banner */}
           <div className="bg-gradient-to-r from-violet-700 via-violet-600 to-violet-700 py-2">
             <h2 className="px-3 text-lg md:text-xl font-bold italic text-amber-400 text-center">

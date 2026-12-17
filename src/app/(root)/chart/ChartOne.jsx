@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Typewriter } from "react-simple-typewriter";
 import { GAMES } from "@/utils/gameConfig";
 
-const ChartSattaTable = ({ charts = [] }) => {
+const ChartSattaTable = ({ charts = [], children }) => {
   // Dynamically calculate current and previous year
   const currentYear = new Date().getFullYear();
   const previousYear = currentYear - 1;
@@ -20,7 +20,7 @@ const ChartSattaTable = ({ charts = [] }) => {
   })).filter((game) => available.has(game.href) || available.has(game.href2));
 
   return (
-    <div className="max-w-4xl mx-auto px-3 md:px-4 pb-8 mt-4">
+    <div className="max-w-7xl mx-auto px-3 md:px-4 pb-8 mt-4">
       {/* Header Card */}
       <div className="bg-gradient-to-r from-violet-700 to-violet-600 rounded-xl p-6 mb-8 text-center">
         <p className="text-xl md:text-2xl font-bold text-white hindi-text">
@@ -51,6 +51,11 @@ const ChartSattaTable = ({ charts = [] }) => {
         </p>
       </div>
 
+      {children}
+
+      <h2 className="mb-4 text-center text-2xl font-bold text-violet-400">
+        Yearly Charts by Market
+      </h2>
       {/* Table */}
       <div className="bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-slate-700">
         <table className="w-full text-center">

@@ -1,6 +1,11 @@
 import React from "react";
 import ChartOne from "./ChartOne";
 import { getAvailableCharts } from "@/services/chartAvailability";
+import { connectDB } from "@/lib/db";
+import Result from "@/models/Result";
+import { getExtraGamesYearlyArchive } from "@/services/extraGameService";
+import { buildMonthlyRecordCharts } from "@/utils/monthlyRecordCharts";
+import MonthlyRecordCharts from "@/components/MonthlyRecordCharts";
 
 const chartTitle = "Satta King Complete Record Charts - SttaKingResult1.Com";
 const chartDescription =
@@ -34,8 +39,22 @@ export const metadata = {
 };
 
 const page = async () => {
-  const charts = await getAvailableCharts();
-  return <ChartOne charts={charts} />;
+  const year = 2026;
+  const [charts, results, archive] = await Promise.all([
+    getAvailableCharts(),
+    (async () => {
+      await connectDB();
+      return Result.find({ date: { $gte: `${year}-01-01`, $lte: `${year}-12-31` } })
+        .sort({ updatedAt: 1 }).lean();
+    })(),
+    getExtraGamesYearlyArchive(year).catch(() => ({ chart: { rows: [] } })),
+  ]);
+  const months = buildMonthlyRecordCharts(year, results, archive.chart.rows);
+  return (
+    <ChartOne charts={charts}>
+      <MonthlyRecordCharts year={year} months={months} />
+    </ChartOne>
+  );
 };
 
 export default page;

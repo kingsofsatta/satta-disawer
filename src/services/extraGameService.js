@@ -62,13 +62,13 @@ export async function getExtraGames() {
   }));
 }
 
-export async function getExtraGamesMonthlyArchive(year, month) {
+async function getExtraGamesArchive(year, month) {
   const connection = await connectExtraGamesDB();
   const gamesCollection = connection.db.collection("games");
   const resultsCollection = connection.db.collection("gameresults");
-  const monthValue = String(month).padStart(2, "0");
-  const startDate = `${year}-${monthValue}-01`;
-  const endDate = `${year}-${monthValue}-31`;
+  const monthValue = month ? String(month).padStart(2, "0") : null;
+  const startDate = `${year}-${monthValue || "01"}-01`;
+  const endDate = `${year}-${monthValue || "12"}-31`;
 
   const games = await gamesCollection
     .find({ code: { $in: Object.keys(ARCHIVE_GAME_FIELDS) } })
@@ -86,12 +86,21 @@ export async function getExtraGamesMonthlyArchive(year, month) {
 
   const rows = new Map();
   for (const result of results) {
+    const date = String(result.resultDate);
     const day = Number(String(result.resultDate).slice(-2));
     const field = gameFields.get(String(result.game));
     if (!field || !Number.isFinite(day)) continue;
-    if (!rows.has(day)) rows.set(day, { day, results: {} });
-    rows.get(day).results[field] = String(result.result || "--");
+    if (!rows.has(date)) rows.set(date, { date, day, results: {} });
+    rows.get(date).results[field] = String(result.result ?? "--");
   }
 
-  return { chart: { rows: [...rows.values()].sort((a, b) => a.day - b.day) } };
+  return { chart: { rows: [...rows.values()].sort((a, b) => a.date.localeCompare(b.date)) } };
+}
+
+export async function getExtraGamesMonthlyArchive(year, month) {
+  return getExtraGamesArchive(year, month);
+}
+
+export async function getExtraGamesYearlyArchive(year) {
+  return getExtraGamesArchive(year);
 }
