@@ -1,6 +1,6 @@
 export const DEFAULT_HOMEPAGE_SETTINGS = {
   homepageTitle:
-    "Satta King Result 1 Today {date} | sattakingresult1.com",
+    "Satta King Result Today ({date}) & Live Chart",
   metaTitle: "Satta King Winning Result {date}",
   metaDescription:
     "Check fast Satta King results for {day}, {date}. Get live updates for Gali, Faridabad, Ghaziabad & Delhi Bazar. View today's winning numbers live!",

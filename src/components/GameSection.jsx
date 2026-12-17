@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import DateTime from "./DateTime";
-import { getWaitingGameByISTTime } from "@/utils/resultCompatibility";
+import { getNextWaitingGame } from "@/utils/resultCompatibility";
 
 // Default schedule fallback
 const defaultSchedule = [
@@ -105,9 +105,7 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
     year: "numeric",
   });
 
-  // Waiting game always follows the centralized table schedule in IST. Cron
-  // results do not need to provide this field.
-  const waitingGame = getWaitingGameByISTTime();
+  const waitingGame = getNextWaitingGame(data?.game, todayResults);
   // Get khaiwal sections from settings
   const khaiwalSection1 = setting?.khaiwalSection1 || {
     enabled: true,
@@ -142,7 +140,7 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
           <div className="flex uppercase mx-auto text-center w-full font-semibold flex-col gap-4 items-center justify-center">
             <>
               <p className="text-amber-500 text-2xl sm:text-3xl font-bold">
-                {data.game.replace("_", " ")}
+                {data.game.replace(/[-_]+/g, " ").toUpperCase()}
               </p>
               <p className="text-white text-3xl md:text-4xl font-black">
                 {data.resultNumber}
@@ -151,7 +149,7 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
               <div className="h-px w-32 bg-gradient-to-r from-transparent via-violet-400 to-transparent my-2"></div>
 
               <p className="text-amber-500 text-2xl sm:text-[28px] font-bold">
-                {waitingGame.replace("_", " ").toUpperCase()}
+                {waitingGame.replace(/[-_]+/g, " ").toUpperCase()}
               </p>
               <Image
                 className="mx-auto rounded-full"
@@ -220,30 +218,6 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="bg-slate-800 py-4 px-4 mt-5">
-        <p className="text-sm md:text-base text-center text-slate-300 leading-relaxed">
-          <strong>
-            Looking for the Satta Disawar Chart Today {formattedDate}?
-          </strong>{" "}
-          sattakingresult1.com provides the latest available{" "}
-          <span className="font-semibold">
-            Satta King Result 1 Result, Satta King Result, Gali Result,
-            Faridabad Result, Ghaziabad Result, Delhi Bazar Result, Shri Ganesh
-            Result and Mathura Result
-          </span>{" "}
-          in one place.
-          <br />
-          <br />
-          Check daily result updates, market timings,{" "}
-          <strong>Satta charts and previous result records</strong> with
-          easy-to-find information.{" "}
-          <strong>The latest Satta Disawar results are given below.</strong>
-        </p>
-        <p className="text-lg md:text-xl font-bold italic text-amber-400 text-center mt-3">
-          The current Satta King Result 1 Results.
-        </p>
       </div>
       {/* === BOTTOM KHAIWAL SECTIONS === */}
       <section className="py-8 px-2 md:px-4">

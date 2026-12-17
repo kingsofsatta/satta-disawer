@@ -1,4 +1,5 @@
-import { GAMES } from "@/utils/gameConfig";
+import { GAMES, normalizeGameKey } from "@/utils/gameConfig";
+import { isPublishedResult } from "@/utils/publishedResult";
 
 function timeToMinutes(time) {
   const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(time.trim());
@@ -19,6 +20,26 @@ export function getWaitingGameByISTTime(now = new Date()) {
     (game) => timeToMinutes(game.time) > currentMinutes,
   );
 
+  return nextGame?.key || GAMES[0]?.key || "";
+}
+
+// Keep a delayed result visible as waiting even after its scheduled time passes.
+export function getNextWaitingGame(gameKey, todayResults = []) {
+  const currentIndex = GAMES.findIndex(
+    (game) => game.key === normalizeGameKey(gameKey),
+  );
+  if (currentIndex < 0) return getWaitingGameByISTTime();
+
+  const publishedGames = new Set(
+    todayResults
+      .filter((result) => isPublishedResult(result.resultNumber))
+      .map((result) => normalizeGameKey(result.game)),
+  );
+  const nextGame = GAMES.slice(currentIndex + 1).find(
+    (game) => !publishedGames.has(game.key),
+  );
+
+  // Once today's remaining games are published, wait for tomorrow's first game.
   return nextGame?.key || GAMES[0]?.key || "";
 }
 

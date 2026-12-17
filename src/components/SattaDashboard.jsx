@@ -13,6 +13,7 @@ import GameSection from "./GameSection";
 import SattaResultTable from "./SattaResultTable";
 import SimpleFAQ from "./SimpleFAQ";
 import { isPublishedResult } from "@/utils/publishedResult";
+import { getHomepageDateValues } from "@/utils/homepageSettings";
 
 const SattaDashboard = ({
   todayResults = [],
@@ -60,25 +61,27 @@ const SattaDashboard = ({
   }, []);
 
   const currentDate = new Date();
-  const currentYear = currentDate.getFullYear();
-  const currentMonth = currentDate
-    .toLocaleString("default", { month: "long" })
-    .toUpperCase();
-
-  // Format date as "05 August 2026"
-  const formattedDate = currentDate.toLocaleDateString("en-GB", {
-    day: "2-digit",
+  const { date: formattedDate, year: currentYear } =
+    getHomepageDateValues(currentDate);
+  const monthName = currentDate.toLocaleString("en-GB", {
     month: "long",
-    year: "numeric",
+    timeZone: "Asia/Kolkata",
   });
+  const currentMonth = monthName.toUpperCase();
 
   // Get current day of the month
-  const currentDay = currentDate.getDate();
+  const currentDay = Number(currentDate.toLocaleString("en-GB", {
+    day: "numeric",
+    timeZone: "Asia/Kolkata",
+  }));
 
   // Create monthly chart data using centralized config
   const createMonthlyChart = () => {
     const rows = [];
-    const monthStr = String(currentDate.getMonth() + 1).padStart(2, "0");
+    const monthStr = currentDate.toLocaleString("en-GB", {
+      month: "2-digit",
+      timeZone: "Asia/Kolkata",
+    });
 
     // Only show rows up to current day
     for (let day = 1; day <= currentDay; day++) {
@@ -115,22 +118,30 @@ const SattaDashboard = ({
       <div className="mx-auto">
         {/* Current Featured Game */}
         <div className="text-center">
-          <div className="bg-gradient-to-r from-violet-700 to-violet-600 py-2 sm:py-4">
-            <p className="sm:text-xl text-lg md:text-2xl font-bold text-white hindi-text">
-              <Typewriter
-                words={["ईमानदारी ही हमारी पहचान है।"]}
-                cursor
-                cursorBlinking={false}
-                cursorStyle=""
-                typeSpeed={80}
-              />
-            </p>
-          </div>
           <div className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 py-2 sm:py-5 shadow-lg shadow-amber-500/20">
             <h1 className="sm:text-3xl text-2xl px-3 lg:text-4xl text-slate-900 font-black tracking-tight">
-              {setting?.homepageTitle ||
-                `Satta King Result 1 Today ${formattedDate} | sattakingresult1.com`}
+              Satta King Result Today ({formattedDate}) &amp; Live Chart
             </h1>
+          </div>
+
+          <div className="mx-auto max-w-7xl px-4 py-5 text-sm leading-relaxed text-slate-300 sm:px-6 md:text-base">
+            <p>
+              Welcome to <strong>sattakingresult1.com</strong>, your fast,
+              reliable source for <strong>Satta King Result Today</strong>, daily
+              market timings, and complete monthly record charts. Check live
+              updates and yesterday’s closing numbers for{" "}
+              <strong>
+                Disawar, Shirdi Dham, Kaliyar, Delhi Bazar, Shri Ganesh,
+                Faridabad, Shakti Peeth, Ghaziabad, Mathura, and Gali
+              </strong>{" "}
+              on one clean screen.
+            </p>
+            <p className="mt-4">
+              Use the live schedule below to verify today’s declared numbers as
+              they update, or scroll down to check the full{" "}
+              <strong>{monthName} {currentYear} Record Chart</strong> and past
+              yearly logs.
+            </p>
           </div>
 
           {/* Disclaimer */}
@@ -151,9 +162,9 @@ const SattaDashboard = ({
 
           {/* Live Results Banner */}
           <div className="bg-gradient-to-r from-violet-700 via-violet-600 to-violet-700 py-2">
-            <p className="text-lg md:text-xl font-bold italic text-amber-400 text-center">
-              Satta King Live Results
-            </p>
+            <h2 className="px-3 text-lg md:text-xl font-bold italic text-amber-400 text-center">
+              SATTA KING LIVE RESULTS TODAY - SATTAKINGRESULT1.COM
+            </h2>
           </div>
         </div>
 
@@ -174,7 +185,7 @@ const SattaDashboard = ({
             <h2 className="text-xl sm:text-2xl lg:text-3xl text-white font-bold flex items-center justify-center gap-3">
               <span>📅</span>
               <span>
-                {currentMonth} MONTH CHART {currentYear}
+                SATTA RESULT CHARTS {currentMonth} MONTH {currentYear}
               </span>
               <span>📅</span>
             </h2>
