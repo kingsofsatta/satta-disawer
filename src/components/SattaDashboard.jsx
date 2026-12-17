@@ -6,22 +6,13 @@ import {
   getTodayResult,
   getYesterdayResults,
 } from "@/services/result";
-import { MessageCircle } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Typewriter } from "react-simple-typewriter";
 import ExtraGamesTable from "./ExtraGamesTable";
 import GameSection from "./GameSection";
 import SattaResultTable from "./SattaResultTable";
 import SimpleFAQ from "./SimpleFAQ";
-
-const COMPLAINT_NUMBER = "94991 94846";
-const COMPLAINT_MESSAGE = encodeURIComponent(
-  "नमस्ते, मुझे भुगतान या किसी अन्य समस्या के संबंध में शिकायत दर्ज करनी है।",
-);
-
-const isPublishedResult = (value) =>
-  /^\d{1,3}$/.test(String(value ?? "").trim());
+import { isPublishedResult } from "@/utils/publishedResult";
 
 const SattaDashboard = ({
   todayResults = [],
@@ -83,7 +74,6 @@ const SattaDashboard = ({
 
   // Get current day of the month
   const currentDay = currentDate.getDate();
-  const telegramNumber = "123456789";
 
   // Create monthly chart data using centralized config
   const createMonthlyChart = () => {
@@ -348,68 +338,6 @@ const SattaDashboard = ({
 
         {/* FAQ Section */}
         <SimpleFAQ />
-        <div className="flex flex-col justify-center items-center mt-5 gap-2">
-          <p className="text-center text-violet-100 text-base mb-1 mt-2 hindi-text">
-            Join our Telegram channel to get results quickly and receive
-            superfast results:
-          </p>
-          {telegramNumber && (
-            <Link
-              target="_blank"
-              href={`https://t.me/${telegramNumber}`}
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105 btn-glow"
-            >
-              <span>
-                <Image
-                  src="/telegram-icon.webp"
-                  height={24}
-                  width={24}
-                  alt="Telegram"
-                />
-              </span>
-              <span className="hindi-text">Telegram पर संपर्क करें</span>
-            </Link>
-          )}
-        </div>
-
-        {/* Compact Complaint Section */}
-        <section
-          aria-labelledby="home-complaint-heading"
-          className="mx-2 mt-8 rounded-2xl border border-green-500/30 bg-slate-900/90 p-5 text-center shadow-lg shadow-green-950/20 md:mx-4 md:p-6"
-        >
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10 text-green-400">
-            <MessageCircle aria-hidden="true" className="h-7 w-7" />
-          </div>
-          <h2
-            id="home-complaint-heading"
-            className="hindi-text text-xl font-black text-white md:text-2xl"
-          >
-            भुगतान से जुड़ी शिकायत है?
-          </h2>
-          <p className="hindi-text mx-auto mt-2 max-w-xl text-base leading-7 text-slate-300">
-            भुगतान न मिलने या किसी अन्य समस्या के लिए हमें तुरंत WhatsApp पर
-            बताएं।
-          </p>
-          <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              href={`https://wa.me/${COMPLAINT_NUMBER}?text=${COMPLAINT_MESSAGE}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp पर शिकायत करें"
-              className="hindi-text inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3 font-bold text-white transition-colors duration-200 hover:bg-green-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-300/60 active:bg-green-700"
-            >
-              <MessageCircle aria-hidden="true" className="h-5 w-5" />
-              WhatsApp पर शिकायत करें
-            </Link>
-            <Link
-              href="/contact"
-              className="hindi-text inline-flex min-h-12 items-center justify-center rounded-xl border border-violet-400/40 px-5 py-3 font-semibold text-violet-300 transition-colors duration-200 hover:bg-violet-500/10 hover:text-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
-            >
-              पूरी जानकारी देखें
-            </Link>
-          </div>
-        </section>
-
         {/* Footer Spacing */}
         <div className="py-8 flex justify-center">
           <div className="h-1 w-48 bg-gradient-to-r from-transparent via-violet-400 to-transparent rounded-full"></div>

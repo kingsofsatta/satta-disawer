@@ -1,4 +1,4 @@
-import { GAMES } from "@/utils/gameConfig";
+import { getAvailableCharts } from "@/services/chartAvailability";
 
 export default async function sitemap() {
   const baseUrl =
@@ -19,31 +19,22 @@ export default async function sitemap() {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/contact`,
+      url: `${baseUrl}/terms`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }
   ];
 
-  // Dynamic game pages for current and previous years
-  const currentYear = new Date().getFullYear();
-  const years = [currentYear, currentYear - 1];
-
-  const dynamicGamePages = GAMES.flatMap((game) =>
-    years.map((year) => ({
-      url: `${baseUrl}/${game.key.replace("_", "-")}-yearly-chart-${year}`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    })),
-  );
+  const charts = await getAvailableCharts();
+  const dynamicGamePages = charts.map(({ slug }) => ({
+    url: `${baseUrl}/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
 
   return [...staticPages, ...dynamicGamePages];
 }
+
+export const revalidate = 300;

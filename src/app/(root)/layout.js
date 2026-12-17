@@ -1,7 +1,6 @@
 import Navbar from "@/components/common/Navbar";
 import TopProgressBar from "@/components/TopProgressBar";
 import { getSettingsFromDB } from "@/services/settingsServer";
-import Image from "next/image";
 import Link from "next/link";
 import "../globals.css";
 
@@ -60,45 +59,6 @@ export default async function RootLayout({ children }) {
 
         <div className="bg-slate-900 py-6 relative">
           <div className="max-w-4xl mx-auto px-4">
-            {/* Contact Section */}
-            <div className="mb-6 pb-6 border-b border-violet-600/50">
-              <p className="text-center text-amber-400 font-bold text-base mb-4">
-                📞 Get In Touch
-              </p>
-              <div className="flex flex-wrap gap-4 justify-center items-center">
-                {setting?.khaiwalSection1?.whatsappNumber && (
-                  <Link
-                    href={`https://wa.me/+91${setting?.khaiwalSection1?.whatsappNumber}`}
-                    target="_blank"
-                    className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-500 rounded-lg text-white transition-colors"
-                  >
-                    <Image
-                      src="https://i.ibb.co/x8fsyXVj/Whats-App-svg.webp"
-                      width={20}
-                      height={20}
-                      alt="whatsapp"
-                    />
-                    <span className="text-sm font-semibold">WhatsApp</span>
-                  </Link>
-                )}
-                {setting?.khaiwalSection1?.telegramNumber && (
-                  <Link
-                    href={`https://t.me/${setting?.khaiwalSection1?.telegramNumber}`}
-                    target="_blank"
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-white transition-colors"
-                  >
-                    <Image
-                      src="/telegram-icon.webp"
-                      width={20}
-                      height={20}
-                      alt="telegram"
-                    />
-                    <span className="text-sm font-semibold">Telegram</span>
-                  </Link>
-                )}
-              </div>
-            </div>
-
             {/* English Disclaimer */}
             <p className="text-center text-amber-500 font-bold text-base mb-3">
               ⓘ Disclaimer:
@@ -139,13 +99,6 @@ export default async function RootLayout({ children }) {
                 className="text-violet-400 hover:text-violet-300 transition-colors underline"
               >
                 Terms of Service
-              </Link>
-              <span className="text-slate-600">|</span>
-              <Link
-                href="/contact"
-                className="text-violet-400 hover:text-violet-300 transition-colors underline"
-              >
-                शिकायत
               </Link>
             </div>
           </div>

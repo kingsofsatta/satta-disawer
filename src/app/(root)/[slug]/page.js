@@ -8,24 +8,17 @@ import {
   parseSlugData,
 } from "@/services/resultServer";
 import { getExtraGamesMonthlyArchive } from "@/services/extraGameService";
-
-const EXTRA_GAME_CHART_KEYS = {
-  disawer: "dswr",
-  "delhi-bazar": "dlbz",
-  "shri-ganesh": "srgn",
-  faridabad: "frbd",
-  gaziyabad: "gzbd",
-  gali: "gali",
-};
+import { ARCHIVE_CHART_KEYS } from "@/services/chartAvailability";
+import { isPublishedResult } from "@/utils/publishedResult";
 
 const mergeExtraGamesArchive = (yearlyData, gameKey, archives) => {
-  const resultKey = EXTRA_GAME_CHART_KEYS[gameKey];
+  const resultKey = ARCHIVE_CHART_KEYS[gameKey];
   if (!resultKey) return yearlyData;
 
   ["JAN", "FEB"].forEach((month, index) => {
     for (const row of archives[index]?.chart?.rows || []) {
       const value = row.results?.[resultKey];
-      if (value && value !== "--" && !yearlyData[month]?.[row.day]) {
+      if (isPublishedResult(value) && !isPublishedResult(yearlyData[month]?.[row.day])) {
         yearlyData[month][row.day] = value;
       }
     }
@@ -36,7 +29,7 @@ const mergeExtraGamesArchive = (yearlyData, gameKey, archives) => {
 
 // Generate metadata for dynamic pages
 export async function generateMetadata({ params }) {
-  const { slug } = params;
+  const { slug } = await params;
   const slugData = parseSlugData(slug);
 
   if (!slugData) {
@@ -68,7 +61,7 @@ export async function generateMetadata({ params }) {
 }
 
 const DynamicTable = async ({ params }) => {
-  const { slug } = params;
+  const { slug } = await params;
 
   // Get game key and display info from slug
   const gameKey = gameSlugMapping[slug];
@@ -91,6 +84,12 @@ const DynamicTable = async ({ params }) => {
     gameKey,
     [januaryArchive, februaryArchive],
   );
+
+  if (!Object.values(yearlyData).some((month) =>
+    Object.values(month).some(isPublishedResult),
+  )) {
+    notFound();
+  }
 
   return (
     <div>

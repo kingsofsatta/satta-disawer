@@ -4,11 +4,12 @@ import Link from "next/link";
 import { Typewriter } from "react-simple-typewriter";
 import { GAMES } from "@/utils/gameConfig";
 
-const ChartSattaTable = () => {
+const ChartSattaTable = ({ charts = [] }) => {
   // Dynamically calculate current and previous year
   const currentYear = new Date().getFullYear();
   const previousYear = currentYear - 1;
 
+  const available = new Set(charts.map(({ slug }) => slug));
   const sattaLinks = GAMES.map((game) => ({
     id: game.order,
     href: `${game.key.replace("_", "-")}-yearly-chart-${currentYear}`,
@@ -16,7 +17,7 @@ const ChartSattaTable = () => {
     currentYear: `${currentYear}`,
     lastYear: `${previousYear}`,
     name: `${game.name}`
-  }));
+  })).filter((game) => available.has(game.href) || available.has(game.href2));
 
   return (
     <div className="max-w-4xl mx-auto px-3 md:px-4 pb-8 mt-4">
@@ -69,23 +70,26 @@ const ChartSattaTable = () => {
                   </span>
                 </td>
                 <td className="px-4 py-3">
-                  <Link href={link.href}>
+                  {available.has(link.href) ? <Link href={`/${link.href}`}>
                     <span className="inline-block bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-full font-bold text-sm transition-all duration-300 hover:scale-105">
                       View
                     </span>
-                  </Link>
+                  </Link> : <span className="text-slate-400">No results</span>}
                 </td>
                 <td className="px-4 py-3">
-                  <Link href={link.href2}>
+                  {available.has(link.href2) ? <Link href={`/${link.href2}`}>
                     <span className="inline-block bg-violet-600 hover:bg-violet-700 text-white px-6 py-2 rounded-full font-bold text-sm transition-all duration-300 hover:scale-105">
                       View
                     </span>
-                  </Link>
+                  </Link> : <span className="text-slate-400">No results</span>}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        {!sattaLinks.length && (
+          <p className="p-6 text-center text-slate-400">No chart results available yet.</p>
+        )}
       </div>
 
       {/* Bottom Decorative Element */}

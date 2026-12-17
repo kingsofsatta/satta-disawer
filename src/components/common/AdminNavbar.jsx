@@ -35,13 +35,6 @@ const AdminNavbar = ({
           </div>
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-2 lg:space-x-4">
-            <Link
-              href="/admin/payment-proofs"
-              className="flex items-center text-black/80 hover:text-black px-3 py-2 rounded-lg hover:bg-black/10 transition-colors text-sm lg:text-base whitespace-nowrap"
-            >
-              <span className="mr-1 lg:mr-2">💳</span>
-              <span>Payment Proofs</span>
-            </Link>
             <button
               onClick={() => {
                 localStorage.removeItem("authToken");

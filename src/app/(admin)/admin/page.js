@@ -107,7 +107,6 @@ const AdminDashboard = () => {
 
   const pageItems = [
     { href: "/admin/update-data", label: "Update Data" },
-    { href: "/admin/payment-proofs", label: "Payment Proofs" },
     { href: "/admin/site-config", label: "Site Config" },
   ];
 

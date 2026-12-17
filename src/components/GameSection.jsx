@@ -27,8 +27,6 @@ const KhaiwalCard = ({ section, colorScheme = "violet" }) => {
   const contactName = /khaiwal/i.test(name) ? name : `${name} BHAI KHAIWAL`;
   const digits = String(section?.whatsappNumber || "").replace(/\D/g, "");
   const whatsappNumber = digits.length === 10 ? `91${digits}` : digits;
-  const telegramNumber = String(section?.telegramNumber || "").trim();
-  const telegramLink = /^https?:\/\//i.test(telegramNumber) ? telegramNumber : `https://t.me/${telegramNumber.replace(/^@/, "")}`;
   const rate = section?.rate || "";
 
   const gradientClass =
@@ -91,27 +89,6 @@ const KhaiwalCard = ({ section, colorScheme = "violet" }) => {
           <span className="hindi-text">WhatsApp पर संपर्क करें</span>
         </Link>
 
-        <p className="text-center text-violet-100 text-base mb-1 mt-2 hindi-text">
-          Join our Telegram channel to get results quickly and receive superfast
-          results
-        </p>
-        {telegramNumber && (
-          <Link
-            target="_blank"
-            href={telegramLink}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105 btn-glow"
-          >
-            <span>
-              <Image
-                src="/telegram-icon.webp"
-                height={24}
-                width={24}
-                alt="Telegram"
-              />
-            </span>
-            <span className="hindi-text">Telegram पर संपर्क करें</span>
-          </Link>
-        )}
       </div>
     </div>
   );

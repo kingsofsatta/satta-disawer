@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
   images: {
     domains: ["i.ibb.co", 'cdn.prod.website-files.com', 'goodlucksatta.in'],
     remotePatterns: [

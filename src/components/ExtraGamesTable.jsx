@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Clock3 } from "lucide-react";
 import { GAMES } from "@/utils/gameConfig";
 import { isWaitingForResult } from "@/utils/gameTime";
+import { isPublishedResult } from "@/utils/publishedResult";
 
 const normalizeGameName = (name) => {
   const normalized = String(name || "").trim().toUpperCase().replace(/\s+/g, " ");
@@ -17,7 +18,9 @@ const LOCAL_GAME_NAMES = new Set(GAMES.map((game) => normalizeGameName(game.name
 export default function ExtraGamesTable({ games = [] }) {
   const [now, setNow] = useState(null);
   const extraGames = games.filter(
-    (game) => !LOCAL_GAME_NAMES.has(normalizeGameName(game.name)),
+    (game) =>
+      !LOCAL_GAME_NAMES.has(normalizeGameName(game.name)) &&
+      (isPublishedResult(game.today) || isPublishedResult(game.yesterday)),
   );
 
   useEffect(() => {
@@ -49,7 +52,7 @@ export default function ExtraGamesTable({ games = [] }) {
                 </td>
                 <td className="border border-slate-700 bg-slate-800/50 p-3 text-center text-lg font-bold tracking-widest text-slate-300 lg:text-xl">{game.yesterday}</td>
                 <td className="border border-slate-700 bg-slate-800/50 p-3 text-center">
-                  {game.today === "--" ? (
+                  {!isPublishedResult(game.today) ? (
                     <span className="flex justify-center" title={now && isWaitingForResult(game.time, now) ? "Waiting for result" : "Result pending"}>
                       <Clock3 className="size-9 text-violet-300" aria-hidden="true" />
                     </span>

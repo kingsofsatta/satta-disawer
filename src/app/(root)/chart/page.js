@@ -1,5 +1,6 @@
 import React from "react";
 import ChartOne from "./ChartOne";
+import { getAvailableCharts } from "@/services/chartAvailability";
 
 export const metadata = {
   title: "Satta Charts | Disawer, Gali, Faridabad Charts",
@@ -24,8 +25,11 @@ export const metadata = {
   },
 };
 
-const page = () => {
-  return <ChartOne />;
+const page = async () => {
+  const charts = await getAvailableCharts();
+  return <ChartOne charts={charts} />;
 };
 
 export default page;
+
+export const revalidate = 300;

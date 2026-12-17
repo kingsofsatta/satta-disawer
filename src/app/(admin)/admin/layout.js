@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   Home,
   Database,
-  CreditCard,
   Settings,
   Menu,
   X,
@@ -15,7 +14,6 @@ import {
 const navLinks = [
   { href: "/admin", label: "Dashboard", icon: Home },
   { href: "/admin/update-data", label: "Update Data", icon: Database },
-  { href: "/admin/payment-proofs", label: "Payment Proofs", icon: CreditCard },
   { href: "/admin/site-config", label: "Site Config", icon: Settings },
 ];
 
