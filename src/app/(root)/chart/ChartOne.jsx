@@ -37,9 +37,18 @@ const ChartSattaTable = ({ charts = [] }) => {
       {/* Page Title */}
       <div className="text-center mb-6">
         <h1 className="text-2xl md:text-3xl font-bold text-violet-400">
-          📊 Yearly Charts
+          Satta King Record Charts {currentYear} &amp; {previousYear} – Monthly &amp; Yearly
         </h1>
-        <p className="text-slate-400 mt-2">Select game to view yearly record</p>
+        <p className="mt-4 text-base leading-relaxed text-slate-300 md:text-lg">
+          Select any market below to open its full{" "}
+          <strong>{currentYear} or {previousYear} monthly record chart</strong>.
+          Our archive organizes historical daily numbers for{" "}
+          <strong>
+            Disawar, Shirdi Dham, Kaliyar, Delhi Bazar, Shri Ganesh, Faridabad,
+            Shakti Peeth, Ghaziabad, Mathura, and Gali
+          </strong>{" "}
+          into clean month-by-month tables for quick reference.
+        </p>
       </div>
 
       {/* Table */}
@@ -91,6 +100,27 @@ const ChartSattaTable = ({ charts = [] }) => {
           <p className="p-6 text-center text-slate-400">No chart results available yet.</p>
         )}
       </div>
+
+      <section className="mt-8 rounded-2xl border border-slate-700 bg-slate-900 p-5 md:p-8">
+        <h2 className="text-xl font-bold text-violet-400 md:text-2xl">
+          How to View Yearly &amp; Monthly Satta Charts
+        </h2>
+        <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-slate-300">
+          <li>
+            <strong>Choose Your Market:</strong> Locate any of the 10 major
+            markets listed in the table above.
+          </li>
+          <li>
+            <strong>Select the Year:</strong> Click <strong>View</strong> under
+            the <strong>{currentYear}</strong> or <strong>{previousYear}</strong>{" "}
+            column to open the complete 12-month grid for that market.
+          </li>
+          <li>
+            <strong>Check Daily Records:</strong> Compare past dates across all
+            months on one mobile-friendly page.
+          </li>
+        </ul>
+      </section>
 
       {/* Bottom Decorative Element */}
       <div className="mt-8 flex justify-center">
